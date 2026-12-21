@@ -29,6 +29,7 @@ export type AskResourcePayload = {
 };
 
 export type ProvideResourcePayload = {
+	error?: { code: string; message: string; uncertain: boolean; operationId?: string };
 	responder: {
 		id: string;
 		type: EntityType;

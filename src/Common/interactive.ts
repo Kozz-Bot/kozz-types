@@ -15,10 +15,15 @@ export type ReplyButtonsOptions = {
 	expiresInMs?: number;
 };
 
-export type InteractiveButtons = ReplyButtonsOptions & {
+export type ReplyListOptions = Omit<ReplyButtonsOptions, 'buttons'> & {
+	buttonLabel: string;
+	sections: { title: string; rows: (ReplyButton & { description?: string })[] }[];
+};
+
+export type InteractiveButtons = (ReplyButtonsOptions & {
 	type: 'buttons';
 	allowedContactId?: string;
-};
+}) | (ReplyListOptions & { type: 'list'; allowedContactId?: string });
 
 export type InteractiveResponse = {
 	type: 'reply' | 'list' | 'native';

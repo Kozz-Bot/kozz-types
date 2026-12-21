@@ -32,6 +32,8 @@ export type MessageReceived = {
 	contact: ContactPayload;
 	messageType: MessageType;
 	isViewOnce: boolean;
+	/** Native WhatsApp mention of everyone in the group. */
+	mentionsEveryone?: boolean;
 	taggedContacts: ContactPayload[];
 	chatId: string;
 };

@@ -3,6 +3,7 @@ export * from './proxy';
 export * from './deleteMessage';
 export * from './Entities';
 export * from './interactive';
+export * from './whatsapp';
 
 export type MediaTransportType = 'b64' | 'url';
 
@@ -11,6 +12,8 @@ export type Media = {
 	stickerSound?: boolean;
 	/** Downloaded sound belonging to this sticker (independent encrypted media). */
 	stickerAudio?: Media;
+	/** Audio as a WhatsApp voice note; supported for Opus in Ogg. */
+	asVoiceNote?: boolean;
 	data: Base64;
 	fileName: string | null;
 	sizeInBytes: number | null;
@@ -25,6 +28,8 @@ export type BoundaryID = string;
 export type ChatID = string;
 
 export type ContactPayload = {
+	/** False fields below are unknown unless the corresponding flag is true. */
+	contactFactsKnown?: { blocked: boolean; saved: boolean; privateName: boolean };
 	/**
 	 * Name the contact choose to display publicly
 	 */
